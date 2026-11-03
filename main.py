@@ -17,7 +17,14 @@ MATCH_IOU = 0.5
 NMS_IOU = 0.7
 DEVICE = "cpu"
 TILE_SIZE = 0  # 0 — целый снимок; иначе целый снимок + перекрывающиеся фрагменты.
-SECOND_MODEL_PATH = ROOT / "yolo11s-aerial.pt"  # None — только исходная модель.
+SECOND_MODEL_PATH = None  # Исходная COCO-модель до завершения нового обучения.
+
+# Готовая конфигурация публикуется только после автоматического сравнения.
+if (ROOT / "automobiles.json").exists():
+    deployment = json.loads((ROOT / "automobiles.json").read_text())
+    MODEL_PATH = ROOT / deployment["model"]
+    SECOND_MODEL_PATH = ROOT / deployment["second_model"] if deployment["second_model"] else None
+    CONFIDENCE = deployment["confidence"]
 
 
 def merge_predictions(predictions):
@@ -39,8 +46,10 @@ def predict_cars(model, image, image_size=IMAGE_SIZE, confidence=CONFIDENCE,
     import torch
     from torchvision.ops import nms
 
-    car_id = next(i for i, name in model.names.items() if name == "car")
-    options = dict(classes=[car_id], conf=confidence, imgsz=image_size,
+    car_ids = [i for i, name in model.names.items() if name in {"car", "bus", "truck", "automobile"}]
+    if not car_ids:
+        raise ValueError("В модели нет классов автомобилей")
+    options = dict(classes=car_ids, conf=confidence, imgsz=image_size,
                    iou=NMS_IOU, max_det=1000, device=DEVICE, verbose=False, augment=augment)
     boxes = [model.predict(image, **options)[0].boxes.data.cpu()]
     height, width = image.shape[:2]
@@ -63,7 +72,7 @@ os.environ.setdefault("MPLCONFIGDIR", str(ROOT / ".cache" / "matplotlib"))
 
 
 def read_annotation(path):
-    """Исходные id VisDrone: 4 = car; 0 или score=0 = игнорируемая область."""
+    """Исходные id VisDrone: 4/5/6/9 = автомобили; 0 или score=0 = игнорируемая область."""
     cars, ignored = [], []
     for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if not line.strip():
@@ -79,7 +88,7 @@ def read_annotation(path):
         box = [x, y, x + w, y + h]
         if score == 0 or category == 0:
             ignored.append(box)
-        elif category == 4:
+        elif category in {4, 5, 6, 9}:
             cars.append(box)
     return cars, ignored
 
@@ -198,7 +207,7 @@ def main():
         "confidence": CONFIDENCE, "image_size": IMAGE_SIZE, "match_iou": MATCH_IOU,
         "nms_iou": NMS_IOU, "max_det": 1000, "device": DEVICE,
         "tile_size": TILE_SIZE, "tile_overlap": 0.2, "merge_iou": 0.5,
-        "protocol": "car only; confidence-ordered one-to-one IoU matching; unmatched "
+        "protocol": "automobiles (VisDrone 4,5,6,9); confidence-ordered one-to-one IoU matching; unmatched "
                     "predictions with >=50% area in an ignore box excluded; not official VisDrone evaluation",
         "mean_prediction_seconds": sum(r["prediction_seconds"] for r in rows) / len(rows),
         "metrics": summarize(rows),

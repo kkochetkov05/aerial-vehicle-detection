@@ -8,6 +8,26 @@ from main import evaluate, overlap, read_annotation, summarize, tile_starts
 
 
 class MetricsTests(unittest.TestCase):
+    def test_all_automobile_categories(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'labels.txt'
+            path.write_text('\n'.join(f'{i*20},0,10,10,1,{i},0,0' for i in range(1, 12)))
+            cars, ignored = read_annotation(path)
+            self.assertEqual([box[0]//20 for box in cars], [4, 5, 6, 9])
+            self.assertEqual(ignored, [])
+
+    def test_coco_automobile_filter(self):
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        import numpy as np
+        import torch
+        from main import predict_cars
+        model = Mock()
+        model.names = {0: 'person', 2: 'car', 3: 'motorcycle', 5: 'bus', 7: 'truck'}
+        model.predict.return_value = [SimpleNamespace(boxes=SimpleNamespace(data=torch.empty((0, 6))))]
+        self.assertEqual(predict_cars(model, np.zeros((10, 10, 3), dtype=np.uint8)), [])
+        self.assertEqual(model.predict.call_args.kwargs['classes'], [2, 5, 7])
+
     def test_tile_coverage(self):
         self.assertEqual(tile_starts(400, 640), [0])
         for length in (641, 1000, 1280, 1920):
@@ -79,7 +99,7 @@ class MetricsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / 'labels.txt'
             path.write_text('1,2,3,4,1,4,0,0\n0,0,10,10,0,0,0,0\n1,1,2,2,1,5,0,0\n')
-            self.assertEqual(read_annotation(path), ([[1, 2, 4, 6]], [[0, 0, 10, 10]]))
+            self.assertEqual(read_annotation(path), ([[1, 2, 4, 6], [1, 1, 3, 3]], [[0, 0, 10, 10]]))
             path.write_text('1,2,-3,4,1,4,0,0\n')
             with self.assertRaises(ValueError):
                 read_annotation(path)

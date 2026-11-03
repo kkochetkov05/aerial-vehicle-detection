@@ -3,3 +3,4 @@
 __pycache__/
 .DS_Store
 experiments/
+/yolo11s-aerial.pt
