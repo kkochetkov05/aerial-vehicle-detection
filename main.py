@@ -10,14 +10,14 @@ ROOT = Path(__file__).resolve().parent
 INPUT_DIR = ROOT / "test"
 OUTPUT_DIR = ROOT / "output"
 ANNOTATIONS_DIR = ROOT / "annotations"
-MODEL_PATH = ROOT / "yolo11s.pt"
-CONFIDENCE = 0.25
+MODEL_PATH = ROOT / "yolo11s-full.pt"
+CONFIDENCE = 0.35
 IMAGE_SIZE = 1280
 MATCH_IOU = 0.5
 NMS_IOU = 0.7
 DEVICE = "cpu"
 TILE_SIZE = 0  # 0 — целый снимок; иначе целый снимок + перекрывающиеся фрагменты.
-SECOND_MODEL_PATH = ROOT / "yolo11s-aerial.pt"  # None — только исходная модель.
+SECOND_MODEL_PATH = None  # Для демонстрации достаточно одной дообученной модели.
 
 
 def merge_predictions(predictions):

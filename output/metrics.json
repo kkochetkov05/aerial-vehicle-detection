@@ -1,10 +1,10 @@
 {
-  "model": "yolo11s.pt",
+  "model": "yolo11s-full.pt",
   "ultralytics": "8.3.228",
-  "second_model": "yolo11s-aerial.pt",
+  "second_model": null,
   "dataset": "/Users/kirillkochetkov/Documents/Учеба/Теория и методы цифровой обработки изображений/test",
   "images": 30,
-  "confidence": 0.25,
+  "confidence": 0.35,
   "image_size": 1280,
   "match_iou": 0.5,
   "nms_iou": 0.7,
@@ -14,18 +14,18 @@
   "tile_overlap": 0.2,
   "merge_iou": 0.5,
   "protocol": "car only; confidence-ordered one-to-one IoU matching; unmatched predictions with >=50% area in an ignore box excluded; not official VisDrone evaluation",
-  "mean_prediction_seconds": 0.22058333333333333,
+  "mean_prediction_seconds": 0.10514666666666667,
   "metrics": {
     "evaluated_images": 30,
     "ground_truth_cars": 843,
-    "evaluated_predictions": 806,
-    "tp": 602,
-    "fp": 204,
-    "fn": 241,
-    "ignored_predictions": 7,
-    "precision": 0.7468982630272953,
-    "recall": 0.7141162514827996,
-    "f1": 0.730139478471801,
-    "count_mae": 6.033333333333333
+    "evaluated_predictions": 742,
+    "tp": 622,
+    "fp": 120,
+    "fn": 221,
+    "ignored_predictions": 18,
+    "precision": 0.8382749326145552,
+    "recall": 0.7378410438908659,
+    "f1": 0.7848580441640378,
+    "count_mae": 5.566666666666666
   }
 }

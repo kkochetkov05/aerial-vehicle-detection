@@ -1,0 +1,9 @@
+{
+  "file": "yolo11s-full.pt",
+  "sha256": "ea244b979bdda3816e4a2e155ec85f5bee8e068144bdbf509bc01fa3808f3cfb",
+  "confidence": 0.35,
+  "image_size": 1280,
+  "trained_on_images": 6499,
+  "epochs": 12,
+  "selection_criterion": "maximum F1 on complete val; thresholds fixed before test inference"
+}

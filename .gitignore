@@ -3,3 +3,13 @@
 __pycache__/
 .DS_Store
 experiments/
+
+# Локальные данные и исследовательские запуски
+/experiments/
+/experiments.py
+/full_experiment.py
+/full_metrics.py
+/full_report.py
+/test_full_metrics.py
+/yolo11s.pt
+/yolo11s-aerial.pt
