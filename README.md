@@ -50,6 +50,7 @@ python3.12 -m venv .venv
 ![Пример обнаружения автомобилей](output/0000216_00520_d_0000001.jpg)
 
 [Методика и полное сравнение](REPORT.md) ·
+[Как считаются метрики](METRICS.md) ·
 [Метрики 30 снимков](output/metrics.json) ·
 [VisDrone DET](https://github.com/VisDrone/VisDrone2018-DET-toolkit).
 Версия для легковых сохранена отдельно в ветке `passenger-cars`.
