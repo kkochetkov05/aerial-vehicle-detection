@@ -4,3 +4,10 @@ __pycache__/
 .DS_Store
 experiments/
 /yolo11s-aerial.pt
+/experiments.py
+/full_experiment.py
+/full_metrics.py
+/full_report.py
+/test_full_metrics.py
+/automobile_experiment.py
+/yolo11s.pt

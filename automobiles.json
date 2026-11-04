@@ -1,0 +1,5 @@
+{
+  "model": "yolo11s-automobiles.pt",
+  "second_model": null,
+  "confidence": 0.35
+}

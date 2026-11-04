@@ -191,9 +191,9 @@ def main():
         plotted = image.copy()
         for x1, y1, x2, y2, score, category in predictions:
             cv2.rectangle(plotted, (round(x1), round(y1)), (round(x2), round(y2)), (0, 220, 0), 2)
-        cv2.putText(plotted, f"car: {len(predictions)} | conf >= {CONFIDENCE}",
+        cv2.putText(plotted, f"automobile: {len(predictions)} | conf >= {CONFIDENCE}",
                     (12, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 0, 0), 4)
-        cv2.putText(plotted, f"car: {len(predictions)} | conf >= {CONFIDENCE}",
+        cv2.putText(plotted, f"automobile: {len(predictions)} | conf >= {CONFIDENCE}",
                     (12, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 255, 255), 2)
         if not cv2.imwrite(str(OUTPUT_DIR / path.name), plotted):
             raise OSError(f"Не удалось сохранить {OUTPUT_DIR / path.name}")
@@ -213,7 +213,7 @@ def main():
         "metrics": summarize(rows),
     }
     with (OUTPUT_DIR / "per_image.csv").open("w", encoding="utf-8", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(file, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     (OUTPUT_DIR / "metrics.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n",

@@ -1,0 +1,20 @@
+{
+  "baseline": {
+    "confidence": 0.25,
+    "validation_f1": 0.6649719626168225
+  },
+  "full_single": {
+    "confidence": 0.35,
+    "validation_f1": 0.8310053515532968
+  },
+  "full_ensemble": {
+    "confidence": 0.25,
+    "validation_f1": 0.8280262825372757
+  },
+  "winner": "full_single",
+  "criterion": "maximum F1 on complete val; thresholds fixed before test inference",
+  "weights_sha256": {
+    "baseline": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
+    "full": "c9596833ab3c27b48b6885b256fcbe43e83fe2a3fbe4a8120eb3e7604b83ebd8"
+  }
+}
