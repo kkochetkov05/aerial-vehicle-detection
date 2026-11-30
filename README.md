@@ -6,10 +6,12 @@
 
 ## Запуск
 
-Установите Python 3.12 и Git. Клонируйте ветку для всех автомобилей:
+Установите Python 3.12 и Git. Репозиторий приватный. Если вам прислали
+приглашение, примите его на GitHub и при клонировании войдите под тем же
+аккаунтом. Git автоматически скачает основную ветку `main`.
 
 ```sh
-git clone -b all-automobiles https://github.com/kkochetkov05/aerial-vehicle-detection.git
+git clone https://github.com/kkochetkov05/aerial-vehicle-detection.git
 cd aerial-vehicle-detection
 ```
 
@@ -35,6 +37,7 @@ python3.12 -m venv .venv
 - `test/` — 30 исходных снимков; `annotations/` — разметка VisDrone.
 - `yolo11s-automobiles.pt` — веса; `automobiles.json` — выбранный порог 0.35.
 - `output/` — 30 снимков с рамками, `metrics.json` и `per_image.csv`.
+- [`deliverables/`](deliverables/) — презентация в PPTX и PDF и сценарий выступления в DOCX.
 
 Повторный запуск обновляет файлы в `output/`. Для своих изображений задайте
 `INPUT_DIR` и `OUTPUT_DIR` в `main.py`. Если соответствующей разметки нет,
@@ -53,4 +56,3 @@ python3.12 -m venv .venv
 [Как считаются метрики](METRICS.md) ·
 [Метрики 30 снимков](output/metrics.json) ·
 [VisDrone DET](https://github.com/VisDrone/VisDrone2018-DET-toolkit).
-Версия для легковых сохранена отдельно в ветке `passenger-cars`.
