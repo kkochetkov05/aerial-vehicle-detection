@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from main import evaluate, overlap, read_annotation, summarize, tile_starts
+from main_archive import evaluate, overlap, read_annotation, summarize, tile_starts
 
 
 class MetricsTests(unittest.TestCase):
@@ -21,7 +21,7 @@ class MetricsTests(unittest.TestCase):
         from unittest.mock import Mock
         import numpy as np
         import torch
-        from main import predict_cars
+        from main_archive import predict_cars
         model = Mock()
         model.names = {0: 'person', 2: 'car', 3: 'motorcycle', 5: 'bus', 7: 'truck'}
         model.predict.return_value = [SimpleNamespace(boxes=SimpleNamespace(data=torch.empty((0, 6))))]
@@ -43,7 +43,7 @@ class MetricsTests(unittest.TestCase):
         from unittest.mock import Mock
         import numpy as np
         import torch
-        from main import predict_cars
+        from main_archive import predict_cars
         model = Mock()
         model.names = {0: 'car'}
         model.predict.return_value = [SimpleNamespace(boxes=SimpleNamespace(
@@ -53,7 +53,7 @@ class MetricsTests(unittest.TestCase):
         self.assertEqual(sorted(box[0] for box in result), [0, 10])
 
     def test_merge_predictions(self):
-        from main import merge_predictions
+        from main_archive import merge_predictions
         self.assertEqual(merge_predictions([]), [])
         boxes = [[0, 0, 10, 10, .8, 0], [0, 0, 10, 10, .9, 2], [20, 0, 30, 10, .7, 0]]
         merged = merge_predictions(boxes)

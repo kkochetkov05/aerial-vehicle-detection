@@ -2,7 +2,7 @@
   "model": "yolo11s.pt",
   "ultralytics": "8.3.228",
   "second_model": null,
-  "dataset": "/Users/kirillkochetkov/Documents/Учеба/Теория и методы цифровой обработки изображений/test",
+  "dataset": "/Users/kirillkochetkov/Documents/Учеба/Теория и методы цифровой обработки изображений/archive/test",
   "images": 30,
   "confidence": 0.25,
   "image_size": 1280,

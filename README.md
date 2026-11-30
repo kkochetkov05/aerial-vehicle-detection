@@ -15,6 +15,9 @@ git clone https://github.com/kkochetkov05/aerial-vehicle-detection.git
 cd aerial-vehicle-detection
 ```
 
+Положите свои снимки JPG или PNG в папку `input/`. Для пробного запуска можно
+скопировать любой снимок из `archive/test/`.
+
 **Windows (PowerShell):**
 
 ```powershell
@@ -34,14 +37,22 @@ python3.12 -m venv .venv
 Программа работает на CPU. Интернет нужен для клонирования и установки
 зависимостей. Устанавливать или скачивать веса отдельно не нужно.
 
-- `test/` — 30 исходных снимков; `annotations/` — разметка VisDrone.
-- `yolo11s-automobiles.pt` — веса; `automobiles.json` — выбранный порог 0.35.
-- `output/` — 30 снимков с рамками, `metrics.json` и `per_image.csv`.
-- [`deliverables/`](deliverables/) — презентация в PPTX и PDF и сценарий выступления в DOCX.
+Для каждого снимка программа сохраняет в `output/` изображение с рамками и JSON
+с предсказаниями. Например, для `street.jpg` получатся `street.jpg` и
+`street.jpg.json`. В JSON записаны имя и размеры изображения и список `objects`.
+Каждый объект содержит класс, уверенность и рамку `bbox_xyxy` в пикселях
+(левый верхний и правый нижний углы, начало координат в левом верхнем углу).
+Если машин нет, список пуст. При повторном запуске одноимённые результаты обновляются.
 
-Повторный запуск обновляет файлы в `output/`. Для своих изображений задайте
-`INPUT_DIR` и `OUTPUT_DIR` в `main.py`. Если соответствующей разметки нет,
-программа сохранит рамки и не будет считать метрики для этих снимков.
+Веса и порог уверенности 0,35 задаёт `automobiles.json`.
+Презентация и сценарий находятся в [deliverables/](deliverables/).
+
+## Архив эксперимента
+
+Прежняя программа с расчётом метрик находится в `archive/main_archive.py`.
+Из корня проекта запустите `.venv/bin/python archive/main_archive.py`
+(в PowerShell — `.\.venv\Scripts\python.exe archive/main_archive.py`).
+Она читает `archive/test/` и `archive/annotations/` и обновляет `archive/output/`.
 
 ## Результат
 
@@ -50,9 +61,9 @@ python3.12 -m venv .venv
 На полном тесте из 1610 снимков F1 выбранной модели — **81,52%**.
 Демонстрационная выборка участвовала в разработке и не является независимым тестом.
 
-![Пример обнаружения автомобилей](output/0000216_00520_d_0000001.jpg)
+![Пример обнаружения автомобилей](archive/output/0000216_00520_d_0000001.jpg)
 
-[Методика и полное сравнение](REPORT.md) ·
-[Как считаются метрики](METRICS.md) ·
-[Метрики 30 снимков](output/metrics.json) ·
+[Методика и полное сравнение](archive/REPORT.md) ·
+[Как считаются метрики](archive/METRICS.md) ·
+[Метрики 30 снимков](archive/output/metrics.json) ·
 [VisDrone DET](https://github.com/VisDrone/VisDrone2018-DET-toolkit).

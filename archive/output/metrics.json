@@ -2,7 +2,7 @@
   "model": "yolo11s-automobiles.pt",
   "ultralytics": "8.3.228",
   "second_model": null,
-  "dataset": "/Users/kirillkochetkov/Documents/Учеба/Теория и методы цифровой обработки изображений/test",
+  "dataset": "/Users/kirillkochetkov/Documents/Учеба/Теория и методы цифровой обработки изображений/archive/test",
   "images": 30,
   "confidence": 0.35,
   "image_size": 1280,
@@ -14,7 +14,7 @@
   "tile_overlap": 0.2,
   "merge_iou": 0.5,
   "protocol": "automobiles (VisDrone 4,5,6,9); confidence-ordered one-to-one IoU matching; unmatched predictions with >=50% area in an ignore box excluded; not official VisDrone evaluation",
-  "mean_prediction_seconds": 0.10827,
+  "mean_prediction_seconds": 0.11600333333333333,
   "metrics": {
     "evaluated_images": 30,
     "ground_truth_cars": 1013,
