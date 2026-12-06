@@ -10,5 +10,9 @@ __pycache__/
 /archive/.chart-data-*/
 /input/*
 !/input/.gitkeep
-/output/*
+/output/**
 !/output/.gitkeep
+!/output/image/
+!/output/annotation/
+!/output/image/.gitkeep
+!/output/annotation/.gitkeep
