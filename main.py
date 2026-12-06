@@ -1,5 +1,3 @@
-"""Обнаружение автомобилей на изображениях из input/."""
-
 import json
 import os
 from pathlib import Path
@@ -15,6 +13,12 @@ def main():
     OUTPUT_DIR.mkdir(exist_ok=True)
     if INPUT_DIR.samefile(OUTPUT_DIR):
         raise ValueError("Папки input и output должны быть разными.")
+    image_dir = OUTPUT_DIR / "image"
+    annotation_dir = OUTPUT_DIR / "annotation"
+    image_dir.mkdir(exist_ok=True)
+    annotation_dir.mkdir(exist_ok=True)
+    if INPUT_DIR.samefile(image_dir) or INPUT_DIR.samefile(annotation_dir):
+        raise ValueError("Папки с результатами должны отличаться от input.")
     images = sorted(path for path in INPUT_DIR.iterdir()
                     if path.is_file() and path.suffix.lower() in {".jpg", ".jpeg", ".png"})
     if not images:
@@ -51,8 +55,8 @@ def main():
                 raise OSError(f"Не удалось сохранить {path.name}")
             labels.write_text(json.dumps(annotation, ensure_ascii=False, indent=2) + "\n",
                               encoding="utf-8")
-            marked.replace(OUTPUT_DIR / marked.name)
-            labels.replace(OUTPUT_DIR / labels.name)
+            marked.replace(image_dir / marked.name)
+            labels.replace(annotation_dir / labels.name)
         print(f"{path.name}: {len(objects)} автомобилей")
 
 
