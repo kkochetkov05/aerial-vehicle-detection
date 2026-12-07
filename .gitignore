@@ -8,8 +8,7 @@ __pycache__/
 /archive/yolo11s*.pt
 /archive/.presentation-build/
 /archive/.chart-data-*/
-/input/*
-!/input/.gitkeep
+
 /output/**
 !/output/.gitkeep
 !/output/image/
