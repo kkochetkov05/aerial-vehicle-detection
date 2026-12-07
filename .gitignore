@@ -3,6 +3,7 @@
 __pycache__/
 .DS_Store
 ~$*
+/archive
 /archive/experiments/*
 !/archive/experiments/download_subset.py
 /archive/yolo11s*.pt
