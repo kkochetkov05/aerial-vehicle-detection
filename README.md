@@ -48,13 +48,6 @@ python3.12 -m venv .venv
 Веса и порог уверенности 0,35 задаёт `automobiles.json`.
 Презентация и сценарий находятся в [deliverables/](deliverables/).
 
-## Архив эксперимента
-
-Прежняя программа с расчётом метрик находится в `archive/main_archive.py`.
-Из корня проекта запустите `.venv/bin/python archive/main_archive.py`
-(в PowerShell — `.\.venv\Scripts\python.exe archive/main_archive.py`).
-Она читает `archive/test/` и `archive/annotations/` и обновляет `archive/output/`.
-
 ## Результат
 
 На 30 демонстрационных снимках — **775 верных обнаружений** из 1013 объектов
