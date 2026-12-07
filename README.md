@@ -6,9 +6,7 @@
 
 ## Запуск
 
-Установите Python 3.12 и Git. Репозиторий приватный. Если вам прислали
-приглашение, примите его на GitHub и при клонировании войдите под тем же
-аккаунтом. Git автоматически скачает основную ветку `main`.
+Установите Python 3.12 и Git.
 
 ```sh
 git clone https://github.com/kkochetkov05/aerial-vehicle-detection.git
